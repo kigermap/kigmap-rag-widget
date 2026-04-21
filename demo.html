@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kigmap RAG Widget Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 60px auto; padding: 0 20px; color: #333; }
+    h1 { font-size: 28px; }
+    p { line-height: 1.8; color: #666; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    pre { background: #1e1e2e; color: #cdd6f4; padding: 20px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.6; }
+    .mode-switch { display: flex; gap: 8px; margin: 20px 0; }
+    .mode-switch button { padding: 8px 20px; border-radius: 8px; border: 1px solid #e5e7eb; background: white; cursor: pointer; font-size: 14px; }
+    .mode-switch button.active { background: #6366f1; color: white; border-color: #6366f1; }
+  </style>
+</head>
+<body>
+  <h1>🎭 Kigmap RAG Widget Demo</h1>
+  <p>右下角就是 Kigmap RAG Widget SDK 嵌入的效果。</p>
+
+  <h2>切换模式</h2>
+  <div class="mode-switch">
+    <button id="btn-chat" class="active" onclick="switchMode('chat')">💬 智能客服模式</button>
+    <button id="btn-live2d" onclick="switchMode('live2d')">🎭 Live2D 模式</button>
+  </div>
+
+  <h2>接入方式</h2>
+  <pre>&lt;script src="kigmap-rag-widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  KigmapRAG.init({
+    publicKey: "pk_xxx",
+    secretKey: "sk_xxx",
+    baseUrl: "https://rag.kigermap.cn",
+    mode: "chat",  // "chat" 或 "live2d"
+  });
+&lt;/script&gt;</pre>
+
+  <h2>配置项</h2>
+  <ul>
+    <li><code>mode</code> — <code>"chat"</code> 智能客服浮窗 | <code>"live2d"</code> Live2D 形象对话（默认 chat）</li>
+    <li><code>publicKey</code> / <code>secretKey</code> — API 凭证（必填）</li>
+    <li><code>baseUrl</code> — RAG API 地址</li>
+    <li><code>modelUrl</code> — Live2D 模型 JSON 地址（仅 live2d 模式）</li>
+    <li><code>primaryColor</code> — 主题色（默认 #6366f1）</li>
+    <li><code>greeting</code> — 初始问候语</li>
+    <li><code>quickQuestions</code> — 快捷问题列表</li>
+    <li><code>position</code> — 位置 "left" | "right"</li>
+  </ul>
+
+  <!-- Cubism 2 runtime (required for Live2D mode) -->
+  <script src="./public/lib/live2d.min.js"></script>
+  <script src="./dist-sdk/kigmap-rag-widget.js"></script>
+  <script>
+    var currentMode = "chat";
+
+    function initWidget(mode) {
+      KigmapRAG.init({
+        publicKey: "pk_KrBw7IvAaV4ykTQR0oiEvwU3",
+        secretKey: "sk_ni_WFaExS4TS6dp48ngDc9eVglPjqA3hdA6d1aJtZKE",
+        baseUrl: "http://localhost:8090",
+        mode: mode,
+        modelUrl: "./public/models/HK416-1-normal/model.json",
+        primaryColor: "#6366f1",
+        greeting: "你好！我是小K助手 🎭\n有什么关于偶装文化的问题都可以问我~",
+        quickQuestions: ["什么是 Kigurumi？", "如何选择头壳工坊？", "出行需要准备什么？"],
+      });
+    }
+
+    function switchMode(mode) {
+      if (mode === currentMode) return;
+      currentMode = mode;
+      KigmapRAG.destroy();
+      setTimeout(function() { initWidget(mode); }, 100);
+      document.getElementById("btn-chat").className = mode === "chat" ? "active" : "";
+      document.getElementById("btn-live2d").className = mode === "live2d" ? "active" : "";
+    }
+
+    initWidget("chat");
+  </script>
+</body>
+</html>

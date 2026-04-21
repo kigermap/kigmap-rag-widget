@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8edf8 50%, #f5f0ff 100%);
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+  }
+}
+
+/* Typing cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor::after {
+  content: "▊";
+  animation: blink 0.8s infinite;
+  color: #6366f1;
+  font-size: 0.85em;
+}
+
+/* Scrollbar */
+.chat-scroll::-webkit-scrollbar { width: 6px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 3px; }
+.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* Float up animation for particles */
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 0.8; transform: translateY(-30px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-50px) scale(0.3); }
+}
+.animate-float-up {
+  animation: float-up 3s ease-in-out infinite;
+}
+
+/* Gentle bounce */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-bounce-gentle {
+  animation: bounce-gentle 1.5s ease-in-out infinite;
+}
+
+/* Slow pulse */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Radial gradient utility */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-from), var(--tw-gradient-to));
+}
+
+/* Speech bubble fade in */
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.95); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+/* ═══ Markdown prose styles for standalone app ═══ */
+.prose-widget p { margin: 0 0 8px; }
+.prose-widget p:last-child { margin-bottom: 0; }
+.prose-widget strong { font-weight: 600; }
+.prose-widget ul, .prose-widget ol { margin: 6px 0; padding-left: 20px; }
+.prose-widget li { margin: 3px 0; }
+.prose-widget h1, .prose-widget h2, .prose-widget h3 { font-weight: 600; margin: 10px 0 6px; }
+.prose-widget h1 { font-size: 17px; }
+.prose-widget h2 { font-size: 15px; }
+.prose-widget h3 { font-size: 14px; }
+.prose-widget code {
+  background: rgba(99,102,241,0.08);
+  color: #4f46e5;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.prose-widget pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.prose-widget pre code { background: none; color: inherit; padding: 0; }
+.prose-widget blockquote {
+  border-left: 3px solid #e0e7ff;
+  margin: 8px 0;
+  padding: 4px 12px;
+  color: #6b7280;
+}
+.prose-widget a { color: #4f46e5; text-decoration: underline; }
+.prose-widget table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 12px; }
+.prose-widget th, .prose-widget td { border: 1px solid #e5e7eb; padding: 5px 8px; }
+.prose-widget th { background: #f9fafb; font-weight: 600; }

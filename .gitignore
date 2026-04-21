@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+dist-sdk/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+!.env.example
+
+# Vite
+.vite/
+vite.config.js
+vite.config.d.ts
+vite.sdk.config.js
+vite.sdk.config.d.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
