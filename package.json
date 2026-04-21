@@ -1,12 +1,25 @@
 {
   "name": "kigmap-rag-widget",
   "version": "0.1.0",
-  "private": true,
+  "description": "Kigurumi 知识问答助手 Widget — 可嵌入任何网站的智能对话组件",
   "type": "module",
+  "main": "dist-sdk/kigmap-rag-widget.js",
+  "files": [
+    "dist-sdk/",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kigermap/kigmap-rag-widget"
+  },
+  "keywords": ["kigurumi", "rag", "live2d", "chatbot", "widget", "knowledge-base"],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:sdk": "tsc -b && vite build --config vite.sdk.config.ts",
+    "prepublishOnly": "npm run build:sdk",
     "preview": "vite preview"
   },
   "dependencies": {
